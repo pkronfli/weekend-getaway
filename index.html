@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin + Soak Weekend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a weekend getaway pick-one, warm and easy to read on a phone
+   IDEA a park trail guide: pine-green signboard header, three trailheads to choose from
+   PICTURE the three options as large photo cards with their weekend total, side by side
+   COLOUR pine green ground, white panels, river blue for water, ember orange for totals
+   TYPE Zilla Slab (park-sign slab) + Inter
+   LAYOUT laptop: title band then three cards in a row; phone: cards stack */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a14);
+--ink:light-dark(#17211b,#e8efe9);
+--muted:light-dark(#5a665e,#a3b2a8);
+--pine:#1d3a2a;
+--pine2:light-dark(#e6efe8,#18271e);
+--panel:light-dark(#ffffff,#16231b);
+--line:light-dark(#dde5df,#2a3a30);
+--river:light-dark(#2d6e96,#7cb8de);
+--ember:light-dark(#c4561c,#f08a4b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--river)}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--pine);color:#eef4ef}
+.top h1{font-size:clamp(36px,6vw,52px)}
+.top .when{font-size:18px;margin:8px 0 0;color:#cfe0d4}
+.top .lede{max-width:62ch;margin:14px 0 0;color:#e3ece5}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:22px}
+.card .k{font-size:14px;color:var(--muted)}
+.card .soak{font-size:15px;margin-top:4px}
+.card .tot{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line)}
+.card .tot span{font-size:14px;color:var(--muted)}
+.card .tot b{font-family:"Zilla Slab",Georgia,serif;font-size:32px;color:var(--ember);white-space:nowrap}
+.card:hover h3,.card:focus-visible h3{text-decoration:underline}
+.card:focus-visible{outline:3px solid #f0b48c;outline-offset:3px}
+.compare h2,.opt h2{font-size:clamp(28px,4vw,38px)}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--pine2);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--pine)}
+tr.total td.n{color:var(--ember);font-size:18px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.opt{border-top:1px solid var(--line)}
+.opt .tag{color:var(--muted);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.gal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.gal .side{display:grid;gap:8px;grid-template-rows:1fr 1fr}
+.gal .main{aspect-ratio:4/3}
+h3.s{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:0;margin:18px 0 6px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.cost{margin-top:18px;background:var(--pine2);border-radius:12px;padding:12px 16px}
+.cost div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cost div+div{border-top:1px solid var(--line)}
+.cost .t{font-weight:700}
+.cost .t span:last-child{color:var(--ember);font-size:20px}
+.cost span:last-child{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--pine);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:#2a5340}
+.btn:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.springs{margin-top:28px;background:var(--pine2);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.springs img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.springs .b{padding:20px 22px}
+.springs h3{font-size:26px}
+.plan li b{white-space:nowrap}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.us{width:clamp(180px,22vw,240px);aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:14px;border:4px solid rgba(255,255,255,.85)}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr)}.us{width:100%;max-width:340px;aspect-ratio:4/5}}
+.mcomp{display:none}
+@media(max-width:600px){.compare .scroll{display:none}.mcomp{display:grid;gap:12px;margin-top:16px}.mc{background:var(--pine2);border-radius:12px;padding:14px 16px}.mc h3{font-size:22px;margin-bottom:6px}.mc dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}.mc dt{color:var(--muted)}.mc dd{margin:0}.mc .tt{color:var(--ember);font-weight:700;font-size:18px}.us{max-width:300px}.band{padding-top:28px;padding-bottom:28px}}
+footer{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.springs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.card img{aspect-ratio:auto;height:100%}}
+@media(max-width:460px){.card{display:flex}.card img{aspect-ratio:16/10;height:auto}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Cabin + Soak Weekend</h1>
+        <p class="when">Fri Dec 11 – Sun Dec 13, 2026 · 2 nights for two</p>
+        <p class="lede">Three places to choose from. Two are cabins in the Lost Pines near Bastrop with their own hot tub or sauna, so the soaking happens right there. The third pairs a ranch cabin in Gonzales with Ottine Mineral Springs, five minutes away.</p>
+      </div>
+      <img class="us" src="img/us.jpg" alt="Patrick and Karissa">
+    </div>
+    <div class="cards">
+      <a class="card" href="#river">
+        <img src="img/river_hero.jpg" alt="Hot tub in River-Shack's screened spa room, lit blue">
+        <div class="b"><h3>River-Shack</h3><div class="k">Smithville · woods above the Colorado River</div><div class="soak">Private hot tub</div>
+        <div class="tot"><span>Weekend total</span><b>$624</b></div></div>
+      </a>
+      <a class="card" href="#aframe">
+        <img src="img/aframe_hero.jpg" alt="Dark A-frame cabin with an orange door among the trees">
+        <div class="b"><h3>Pine A-frame</h3><div class="k">Smithville · 25 acres of pine and cedar</div><div class="soak">Sauna, hot tub, saltwater pool (shared)</div>
+        <div class="tot"><span>Weekend total</span><b>$346</b></div></div>
+      </a>
+      <a class="card" href="#gonzales">
+        <img src="img/gonz_hero.jpg" alt="Sunset over the pasture from the cabin's front porch swing">
+        <div class="b"><h3>Country Getaway Cabin + Ottine</h3><div class="k">Gonzales · 100-acre ranch, 2 miles from the springs</div><div class="soak">Ottine Mineral Springs</div>
+        <div class="tot"><span>Weekend total</span><b>$951</b></div></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="band compare">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th class="n">River-Shack</th><th class="n">Pine A-frame</th><th class="n">Country Cabin + Ottine</th></tr></thead>
+        <tbody>
+          <tr><td>Cabin, 2 nights (Airbnb total)</td><td class="n">$624</td><td class="n">$346</td><td class="n">$631</td></tr>
+          <tr><td>Ottine: Fri Sunset Soak + Sat full day, for two</td><td class="n">–</td><td class="n">–</td><td class="n">$320</td></tr>
+          <tr class="total"><td>Weekend total</td><td class="n">$624</td><td class="n">$346</td><td class="n">$951</td></tr>
+          <tr><td>Soaking</td><td>Private hot tub</td><td>Shared sauna, hot tub, saltwater pool</td><td>Ottine: 5 mineral pools, plunges, sauna</td></tr>
+          <tr><td>Water nearby</td><td>Colorado River</td><td>None on site</td><td>Pond on the ranch</td></tr>
+          <tr><td>Setting</td><td>Woods above the river</td><td>Pine and cedar woods</td><td>Open ranch, big oaks</td></tr>
+          <tr><td>Bathroom</td><td>In the cabin per photos; confirm with host</td><td>Shared</td><td>Private, 1.5 baths</td></tr>
+          <tr><td>Rating</td><td>5.0 (118 reviews)</td><td>4.88 (25 reviews)</td><td>4.98 (173 reviews)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mcomp">
+      <div class="mc"><h3>River-Shack</h3><dl><dt>Total</dt><dd class="tt">$624</dd><dt>Soaking</dt><dd>Private hot tub</dd><dt>Water</dt><dd>Colorado River</dd><dt>Setting</dt><dd>Woods above the river</dd><dt>Bathroom</dt><dd>In the cabin per photos; confirm with host</dd><dt>Rating</dt><dd>5.0 (118 reviews)</dd></dl></div>
+      <div class="mc"><h3>Pine A-frame</h3><dl><dt>Total</dt><dd class="tt">$346</dd><dt>Soaking</dt><dd>Shared sauna, hot tub, saltwater pool</dd><dt>Water</dt><dd>None on site</dd><dt>Setting</dt><dd>Pine and cedar woods</dd><dt>Bathroom</dt><dd>Shared</dd><dt>Rating</dt><dd>4.88 (25 reviews)</dd></dl></div>
+      <div class="mc"><h3>Country Cabin + Ottine</h3><dl><dt>Total</dt><dd class="tt">$951</dd><dt>Breakdown</dt><dd>$631 cabin + $320 Ottine</dd><dt>Soaking</dt><dd>Ottine: 5 mineral pools, plunges, sauna</dd><dt>Water</dt><dd>Pond on the ranch</dd><dt>Setting</dt><dd>Open ranch, big oaks</dd><dt>Bathroom</dt><dd>Private, 1.5 baths</dd><dt>Rating</dt><dd>4.98 (173 reviews)</dd></dl></div>
+    </div>
+    <p class="note">Prices checked Nov 30, 2026 for Dec 11–13, 2 guests. Cabin prices are the totals Airbnb showed; Ottine prices are from its booking page. Not included: food, gas, and any taxes Airbnb adds at checkout. Prices can change until booked.</p>
+  </div>
+</section>
+
+<section class="band opt" id="river">
+  <div class="wrap">
+    <h2>River-Shack</h2>
+    <p class="tag">Smithville, TX · 5.0 from 118 reviews · Guest favorite, top 5% on Airbnb</p>
+    <div class="grid">
+      <div class="gal">
+        <img class="main" src="img/river_hero.jpg" alt="Private hot tub in the screened spa room">
+        <div class="side"><img src="img/river_t1.jpg" alt="Kitchen with butcher-block counters"><img src="img/river_t2.jpg" alt="Bathroom vanity and laundry"></div>
+      </div>
+      <div>
+        <h3 class="s">What's great</h3>
+        <ul>
+          <li>Tiny cabin tucked in the woods on a rise above the Colorado River. Fish, swim, bird-watch or lie in the hammock.</li>
+          <li><b>Private hot tub</b> in its own screened, open-air spa room, with a TV for a movie soak.</li>
+          <li>Kitchen with butcher-block counters, queen bed, porch. Superhost who checks in during stays.</li>
+        </ul>
+        <h3 class="s">Good to know</h3>
+        <ul>
+          <li>The spa room is screened but outdoors, so expect bugs and critters. Hot tub is 21+.</li>
+          <li>Airbnb's summary says "0 baths," but the photos show a full bathroom with a shower. Worth confirming with the host.</li>
+          <li>Sits above a small 3-site campground. Wi-Fi is Starlink. No sauna.</li>
+          <li>Early check-in (2 pm) or late checkout for $40 if available.</li>
+        </ul>
+        <div class="cost"><div><span>Cabin, 2 nights</span><span>$624</span></div><div class="t"><span>Weekend total</span><span>$624</span></div></div>
+        <a class="btn" href="https://www.airbnb.com/rooms/830271451252478355">See it on Airbnb</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band opt" id="aframe">
+  <div class="wrap">
+    <h2>Pine A-frame</h2>
+    <p class="tag">Smithville, TX · 4.88 from 25 reviews · Guest favorite, Superhost · listed as "Rustic Cabin • Hot Tub • Sauna • Pool"</p>
+    <div class="grid">
+      <div class="gal">
+        <img class="main" src="img/aframe_hero.jpg" alt="A-frame cabin with an orange door">
+        <div class="side"><img src="img/aframe_t1.jpg" alt="A-frame among the trees"><img src="img/aframe_t2.jpg" alt="Bedroom inside the A-frame"></div>
+      </div>
+      <div>
+        <h3 class="s">What's great</h3>
+        <ul>
+          <li>Brand-new A-frame on 25 quiet acres of pine and cedar.</li>
+          <li><b>Sauna, hot tub and saltwater pool</b>, open all year, 24 hours.</li>
+          <li>Heat and A/C, queen bed plus a queen loft, fire pit. Free cancellation. The lowest total of the three.</li>
+        </ul>
+        <h3 class="s">Good to know</h3>
+        <ul>
+          <li>The sauna, hot tub and pool are shared with other guests on the property.</li>
+          <li>The listing says the bathroom and shower are communal, not inside the cabin.</li>
+          <li>No creek, pond or river on site.</li>
+        </ul>
+        <div class="cost"><div><span>Cabin, 2 nights</span><span>$346</span></div><div class="t"><span>Weekend total</span><span>$346</span></div></div>
+        <a class="btn" href="https://www.airbnb.com/rooms/1614151434996774407">See it on Airbnb</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band opt" id="gonzales">
+  <div class="wrap">
+    <h2>Country Getaway Cabin + Ottine Mineral Springs</h2>
+    <p class="tag">Gonzales, TX · 4.98 from 173 reviews · Guest favorite, top 10% on Airbnb · listed as "Private Country Getaway Cabin on 100 acres!"</p>
+    <div class="grid">
+      <div class="gal">
+        <img class="main" src="img/gonz_hero.jpg" alt="Porch swing at sunset over the pasture">
+        <div class="side"><img src="img/gonz_t1.jpg" alt="Front of the ranch cabin"><img src="img/gonz_t2.jpg" alt="Cabin and fenced yard"></div>
+      </div>
+      <div>
+        <h3 class="s">What's great</h3>
+        <ul>
+          <li>Cabin on a 100-acre ranch with a big porch, pasture sunsets, a pond and a fire pit.</li>
+          <li><b>About 2 miles from Ottine Mineral Springs</b>, so soaking Friday night and all day Saturday is easy.</li>
+          <li>2 bedrooms, 1.5 baths, full privacy. Free cancellation.</li>
+        </ul>
+        <h3 class="s">Good to know</h3>
+        <ul>
+          <li>More open ranch and big oaks than deep woods. No hot tub or sauna at the cabin itself.</li>
+          <li>Palmetto State Park next door is closed Dec 11–14 for a permitted hunt, so no park hiking that weekend.</li>
+        </ul>
+        <div class="cost"><div><span>Cabin, 2 nights</span><span>$631</span></div><div><span>Ottine: Fri Sunset Soak + Sat full day, for two</span><span>$320</span></div><div class="t"><span>Weekend total</span><span>$951</span></div></div>
+        <a class="btn" href="https://www.airbnb.com/rooms/21421602">See it on Airbnb</a>
+      </div>
+    </div>
+
+    <div class="springs">
+      <img src="img/ottine_wide.jpg" alt="Ottine's main mineral pool at sunset under orange umbrellas">
+      <div class="b">
+        <h3>Ottine Mineral Springs</h3>
+        <p>A restored historic hot springs between Luling and Gonzales, about 1 hr 15 min from Austin. Five mineral pools fed by an artesian spring, hot and cold plunges, a sauna, a full spa, and food and wine. Ages 13+, reservations required.</p>
+        <ul class="plan">
+          <li><b>Fri Dec 11:</b> check in, then a Sunset Soak, 5–8 pm ($35 each).</li>
+          <li><b>Sat Dec 12:</b> full day of soaking, 9 am–8 pm ($125 each). Optional holiday wreath-making workshop that day ($45 each, includes an hour of soaking).</li>
+          <li><b>Sun Dec 13:</b> slow morning on the porch, check out, head home.</li>
+        </ul>
+        <p class="note">A half-day Saturday pass (9–2 or 3–8, $75 each) instead of a full day saves $100. Spa treatments are extra. Phone: 830-250-4686.</p>
+        <a class="btn" href="https://ottinemineralsprings.com">Ottine website</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Photos from the Airbnb listings and Ottine's website. Put together Nov 30, 2026.</div></footer>
+
+</body>
+</html>
