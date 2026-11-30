@@ -8,19 +8,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a weekend getaway pick-one, warm and easy to read on a phone
-   IDEA a park trail guide: pine-green signboard header, three trailheads to choose from
+   IDEA a sunset postcard: warm peach-to-coral header like the photo's glow, three places to choose from
    PICTURE the three options as large photo cards with their weekend total, side by side
-   COLOUR pine green ground, white panels, river blue for water, ember orange for totals
+   COLOUR sunset peach/coral header, white panels, shirt blue for buttons, ember orange for totals
    TYPE Zilla Slab (park-sign slab) + Inter
    LAYOUT laptop: title band then three cards in a row; phone: cards stack */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1a14);
---ink:light-dark(#17211b,#e8efe9);
---muted:light-dark(#5a665e,#a3b2a8);
---pine:#1d3a2a;
---pine2:light-dark(#e6efe8,#18271e);
---panel:light-dark(#ffffff,#16231b);
---line:light-dark(#dde5df,#2a3a30);
+--bg:light-dark(#ffffff,#17120f);
+--ink:light-dark(#22180f,#f1e8e2);
+--muted:light-dark(#6b5a50,#bba99e);
+--pine:light-dark(#2f5d8a,#8db8e0);
+--btn:#2f5d8a;
+--pine2:light-dark(#fdf1e8,#2a201b);
+--hdr:light-dark(linear-gradient(160deg,#fde3cc 0%,#f7b896 55%,#ee9a7c 100%),linear-gradient(160deg,#3b2a2c 0%,#4d3030 60%,#5c3733 100%));
+--hdrink:light-dark(#2b1b15,#fbeee6);
+--hdrmuted:light-dark(#5b3a2e,#e9cfc2);
+--panel:light-dark(#ffffff,#221a16);
+--line:light-dark(#efdfd4,#3a2e28);
 --river:light-dark(#2d6e96,#7cb8de);
 --ember:light-dark(#c4561c,#f08a4b)}
 :root[data-theme=light]{color-scheme:light}
@@ -33,12 +37,12 @@ a{color:var(--river)}
 h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.top{background:var(--pine);color:#eef4ef}
+.top{background:var(--hdr);color:var(--hdrink)}
 .top h1{font-size:clamp(36px,6vw,52px)}
-.top .when{font-size:18px;margin:8px 0 0;color:#cfe0d4}
-.top .lede{max-width:62ch;margin:14px 0 0;color:#e3ece5}
+.top .when{font-size:18px;margin:8px 0 0;color:var(--hdrmuted)}
+.top .lede{max-width:62ch;margin:14px 0 0;color:var(--hdrink)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.card{background:var(--panel);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card{background:var(--panel);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 6px 18px rgba(120,60,30,.14)}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-size:22px}
@@ -48,7 +52,7 @@ h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;letter-spacing:-.01em;line-heigh
 .card .tot span{font-size:14px;color:var(--muted)}
 .card .tot b{font-family:"Zilla Slab",Georgia,serif;font-size:32px;color:var(--ember);white-space:nowrap}
 .card:hover h3,.card:focus-visible h3{text-decoration:underline}
-.card:focus-visible{outline:3px solid #f0b48c;outline-offset:3px}
+.card:focus-visible{outline:3px solid #2f5d8a;outline-offset:3px}
 .compare h2,.opt h2{font-size:clamp(28px,4vw,38px)}
 .scroll{overflow-x:auto;margin-top:16px}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
@@ -74,8 +78,8 @@ li{margin:4px 0}
 .cost .t{font-weight:700}
 .cost .t span:last-child{color:var(--ember);font-size:20px}
 .cost span:last-child{white-space:nowrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--pine);color:#fff;text-decoration:none;font-weight:600}
-.btn:hover{background:#2a5340}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:#244a70}
 .btn:focus-visible{outline:3px solid var(--river);outline-offset:2px}
 .springs{margin-top:28px;background:var(--pine2);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .springs img{width:100%;height:100%;object-fit:cover;min-height:260px}
@@ -83,7 +87,7 @@ li{margin:4px 0}
 .springs h3{font-size:26px}
 .plan li b{white-space:nowrap}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-.us{width:clamp(180px,22vw,240px);aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:14px;border:4px solid rgba(255,255,255,.85)}
+.us{width:clamp(180px,22vw,240px);aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:14px;border:4px solid #fff;box-shadow:0 8px 24px rgba(120,50,20,.25)}
 @media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr)}.us{width:100%;max-width:340px;aspect-ratio:4/5}}
 .mcomp{display:none}
 @media(max-width:600px){.compare .scroll{display:none}.mcomp{display:grid;gap:12px;margin-top:16px}.mc{background:var(--pine2);border-radius:12px;padding:14px 16px}.mc h3{font-size:22px;margin-bottom:6px}.mc dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}.mc dt{color:var(--muted)}.mc dd{margin:0}.mc .tt{color:var(--ember);font-weight:700;font-size:18px}.us{max-width:300px}.band{padding-top:28px;padding-bottom:28px}}
